@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.rc2.xbox"
+    android:versionCode="5"
+    android:versionName="1.2-global">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="30"/>
+    <uses-permission
+        android:name="android.permission.INTERNET"/>
+    <application
+        android:label="RC2 全局手柄"
+        android:process="com.dpad.fuli"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:allowBackup="false">
+        <activity
+            android:name="local.rc2.controls.MainActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action
+                    android:name="android.intent.action.MAIN"/>
+                <category
+                    android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service
+            android:name="local.rc2.controls.ControlService"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:label="RC2 全局手柄">
+            <intent-filter>
+                <action
+                    android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility"/>
+        </service>
+        <activity
+            android:name="local.rc2.controls.GamepadTestActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+    </application>
+</manifest>
